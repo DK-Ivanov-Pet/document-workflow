@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/001-create-author.yaml
+  - include:
+      file: db/changelog/002-create-document.yaml
+  - include:
+      file: db/changelog/003-create-history.yaml
+  - include:
+      file: db/changelog/004-create-approval-registry.yaml

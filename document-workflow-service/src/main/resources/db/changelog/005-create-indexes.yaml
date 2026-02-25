@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-indexes
+      author: dmitriy
+      changes:
+        - createIndex:
+            indexName: idx_documents_status_created
+            tableName: documents
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: created_at
+
+        - createIndex:
+            indexName: idx_documents_author_created
+            tableName: documents
+            columns:
+              - column:
+                  name: author_id
+              - column:
+                  name: created_at
+
+        - createIndex:
+            indexName: idx_approval_registry_document
+            tableName: approved_registry
+            unique: true
+            columns:
+              - column:
+                  name: document_id
+
+        - createIndex:
+            indexName: idx_history_document
+            tableName: history
+            columns:
+              - column:
+                  name: document_id

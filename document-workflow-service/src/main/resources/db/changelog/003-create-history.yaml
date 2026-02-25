@@ -1,0 +1,71 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-history
+      author: dmitriy
+      changes:
+        - createTable:
+            tableName: history
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+
+              - column:
+                  name: author_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: document_id
+                  type: BIGINT
+
+              - column:
+                  name: action_type
+                  type: VARCHAR(50)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: comment
+                  type: VARCHAR(1000)
+
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+                  constraints:
+                    nullable: false
+
+        - addForeignKeyConstraint:
+            baseTableName: history
+            baseColumnNames: author_id
+            referencedTableName: author
+            referencedColumnNames: id
+            constraintName: fk_history_author
+            onDelete: RESTRICT
+
+        - addForeignKeyConstraint:
+            baseTableName: history
+            baseColumnNames: document_id
+            referencedTableName: documents
+            referencedColumnNames: id
+            constraintName: fk_history_document
+            onDelete: SET NULL
+
+        - createIndex:
+            tableName: history
+            indexName: idx_history_author
+            columns:
+              - column:
+                  name: author_id
+
+        - createIndex:
+            tableName: history
+            indexName: idx_history_document
+            columns:
+              - column:
+                  name: document_id

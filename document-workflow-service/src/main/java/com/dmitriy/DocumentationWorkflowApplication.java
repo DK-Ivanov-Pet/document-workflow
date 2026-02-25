@@ -1,0 +1,18 @@
+package com.dmitriy;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
+
+/**
+ * Точка входа в приложение управления документооборотом.
+ */
+@Slf4j
+@EnableScheduling
+@SpringBootApplication
+public class DocumentationWorkflowApplication {
+    public static void main(String[] args) {
+        SpringApplication.run(DocumentationWorkflowApplication.class);
+    }
+}

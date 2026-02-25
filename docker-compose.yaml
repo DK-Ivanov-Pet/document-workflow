@@ -1,0 +1,56 @@
+services:
+  db:
+    image: postgres:alpine3.22
+    container_name: postgresql
+    restart: always
+    shm_size: 128mb
+    env_file:
+      - ./secret.properties
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    networks:
+      - workflow-network
+
+  workflow-service:
+    build:
+      context: .
+      dockerfile: document-workflow-service/Dockerfile
+    container_name: document-service
+    restart: always
+    depends_on:
+      - db
+    env_file:
+      - ./secret.properties
+    environment:
+      - BATCH_SIZE=10
+    ports:
+      - "8080:8080"
+    networks:
+      - workflow-network
+
+  generator-service:
+    build:
+      context: .
+      dockerfile: document-generator-service/Dockerfile
+    container_name: generator-service
+    restart: always
+    depends_on:
+      - workflow-service
+    environment:
+      - COUNT=50
+      - REQ_PATH=/document
+      - BASE_URL=http://workflow-service:8080
+    ports:
+      - "8081:8081"
+    networks:
+      - workflow-network
+
+
+volumes:
+  pg_data: {}
+
+networks:
+  workflow-network:
+    driver: bridge
